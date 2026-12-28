@@ -288,8 +288,8 @@ dialog>label{display:block;margin-bottom:12px}
   .app{display:block}
   .barra{position:static;height:auto;padding:10px 12px;gap:8px}
   .ditta .marchio{width:36px;height:36px}
-  .ditta p{display:flex;gap:8px;align-items:baseline;padding-right:128px}
-  .ditta span{display:none}
+  .ditta p{display:flex;flex-wrap:wrap;column-gap:8px;align-items:baseline;padding-right:56px}
+  .ditta span{font-size:.8rem}
   .viste{flex-direction:row}
   .viste a{flex:1;justify-content:center;gap:6px;min-height:44px;padding:0 8px}
   .barra{position:relative}
@@ -351,7 +351,7 @@ dialog>label{display:block;margin-bottom:12px}
 
 /* ---- la stampa: solo il foglio, in A4 ---- */
 @page{size:A4;margin:11mm 14mm 13mm;
-  @bottom-left{content:'Esempio, non valido come offerta · dati inventati';font:7.5pt MPSans,sans-serif;color:#5a645d}
+  @bottom-left{content:'Preventivi edili · esempio, non valido come offerta · dati inventati';font:7.5pt MPSans,sans-serif;color:#5a645d}
   @bottom-right{content:'Pagina ' counter(page) ' di ' counter(pages);font:7.5pt MPSans,sans-serif;color:#5a645d}}
 @media print{
   :root{color-scheme:light!important}

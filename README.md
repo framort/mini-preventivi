@@ -1,4 +1,4 @@
-# mini-preventivi
+# Preventivi edili
 
 **Il preventivo di un’impresa edile, in un minuto.**
 

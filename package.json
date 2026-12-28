@@ -1,7 +1,7 @@
 {
   "name": "mini-preventivi",
   "version": "1.0.0",
-  "description": "Il preventivo per un'impresa edile: listino, IVA, numerazione e stampa A4. Dati inventati.",
+  "description": "Preventivi edili: il preventivo per un'impresa edile: listino, IVA, numerazione e stampa A4. Dati inventati.",
   "license": "MIT",
   "type": "module",
   "private": true,
