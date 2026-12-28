@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Un preventivo in un minuto · esempio con dati inventati</title>
+<meta name="description" content="Il preventivo di un’impresa edile: parti da un lavoro pronto, cambia quello che serve e il foglio si compila accanto. Dati inventati.">
+<link rel="icon" href="icona.svg">
+<link rel="stylesheet" href="stile.css">
+<script src="tema.js"></script>
+<script type="module" src="js/pagina/app.js"></script>
+</head>
+<body>
+<a class="salta" href="#principale">Vai al contenuto</a>
+<div class="app">
+  <header class="barra">
+    <div class="ditta">
+      <svg viewBox="0 0 48 48" aria-hidden="true" class="marchio"><rect width="48" height="48" rx="10"/><g><path d="M9 12h13v7H9zM25 12h14v7H25zM9 22h6v7H9zM18 22h13v7H18zM34 22h5v7h-5zM9 32h13v7H9z"/><path class="ultimo" d="M25 32h14v7H25z"/></g></svg>
+      <p><strong>Impresa Ferri</strong><span>Preventivi</span></p>
+    </div>
+    <nav class="viste" aria-label="Sezioni">
+      <a href="#componi" data-vista="componi">Preventivo</a>
+      <a href="#archivio" data-vista="archivio">Archivio <span class="conta" id="conta-avvisi"></span></a>
+      <a href="#listino" data-vista="listino">Listino</a>
+    </nav>
+    <div class="barra-fondo">
+      <button type="button" class="tema" id="tema"><span></span></button>
+      <p class="nota-dati"><span class="lungo">Esempio con <strong>dati inventati</strong>. Quello che scrivi resta solo in questo browser.</span><span class="corto"><strong>Dati inventati</strong> · quello che scrivi resta nel tuo browser</span></p>
+      <button type="button" class="azzera" id="azzera">Ricomincia dagli esempi</button>
+      <p class="vuoi">Vuoi il tuo? <a href="https://mp-software.org">mp-software.org</a></p>
+    </div>
+  </header>
+  <main id="principale" tabindex="-1">
+    <noscript><p class="senza">Questa pagina di prova ha bisogno di JavaScript.</p></noscript>
+  </main>
+</div>
+<dialog id="scelta" aria-labelledby="scelta-titolo"></dialog>
+<div id="avviso" role="status" aria-live="polite"></div>
+</body>
+</html>

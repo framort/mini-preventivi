@@ -1,0 +1,20 @@
+{
+  "name": "mini-preventivi",
+  "version": "1.0.0",
+  "description": "Il preventivo per un'impresa edile: listino, IVA, numerazione e stampa A4. Dati inventati.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "tipi": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.pagina.json",
+    "avvia": "npm run build && node strumenti/servi.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
