@@ -49,6 +49,15 @@ npm test
 npm run avvia      # poi apri http://127.0.0.1:4173
 ```
 
+Immagini e prove a schermo usano un browser senza finestra: servono Chrome o Edge (il percorso si può dare con la variabile `BROWSER`) e `puppeteer-core`, che non è fra le dipendenze del progetto.
+
+```bash
+npm i --no-save puppeteer-core
+npm run build
+npm run immagini   # rifà le immagini di questa pagina e le copertine
+npm run prove      # tastiera, movimento ridotto e altre prove a schermo
+```
+
 ## Licenze
 
 Codice MIT. Caratteri Source Sans 3 e Source Serif 4, licenza OFL (testi in [`pagina/font`](pagina/font)).

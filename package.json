@@ -5,12 +5,16 @@
   "license": "MIT",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "tipi": "tsc --noEmit",
     "test": "vitest run",
     "build": "tsc -p tsconfig.pagina.json",
-    "avvia": "npm run build && node strumenti/servi.mjs"
+    "avvia": "npm run build && node strumenti/servi.mjs",
+    "immagini": "node strumenti/immagini.mjs",
+    "prove": "node strumenti/prove.mjs"
   },
   "devDependencies": {
     "@types/node": "24.10.1",

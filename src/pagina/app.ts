@@ -256,7 +256,19 @@ const vistaListino = () => `<div class="pagina">
 
 const vista = (): Vista => (['archivio', 'listino'].includes(location.hash.slice(1)) ? (location.hash.slice(1) as Vista) : 'componi');
 
+/** Dove ritrovare il fuoco dopo aver ridisegnato: il primo selettore che esiste ancora. */
+function doveEraIlFuoco(): string[] | null {
+  const e = document.activeElement as HTMLElement | null;
+  if (!e || !principale.contains(e) || e === principale) return null;
+  const { azione, id, stato } = e.dataset;
+  // tolta una riga, il fuoco passa a quella che ne prende il posto
+  if (azione === 'togli') return [`.riga[data-i="${e.closest<HTMLElement>('.riga')!.dataset.i}"] .togli`, '[data-azione="scegli"]'];
+  if (!azione) return [];
+  return [`[data-azione="${azione}"]${id ? `[data-id="${id}"]` : ''}${stato ? `[data-stato="${stato}"]` : ''}`];
+}
+
 function disegna() {
+  const fuoco = doveEraIlFuoco();
   const v = vista();
   principale.innerHTML = v === 'archivio' ? vistaArchivio() : v === 'listino' ? vistaListino() : vistaComponi();
   document.querySelectorAll<HTMLAnchorElement>('[data-vista]').forEach((a) => {
@@ -267,6 +279,7 @@ function disegna() {
   const conta = $('#conta-avvisi');
   conta.textContent = fermi ? String(fermi) : '';
   conta.title = fermi ? `${fermi} da riprendere in mano` : '';
+  if (fuoco) (fuoco.map((s) => principale.querySelector<HTMLElement>(s)).find(Boolean) ?? principale).focus({ preventScroll: true });
 }
 
 let timer = 0;
@@ -279,6 +292,7 @@ function diAvviso(testo: string, annulla?: Archivio) {
       salva();
       box.innerHTML = '';
       disegna();
+      principale.focus({ preventScroll: true });
     };
   clearTimeout(timer);
   timer = window.setTimeout(() => (box.innerHTML = ''), 7000);
@@ -312,7 +326,6 @@ document.addEventListener('click', (e) => {
   else if (azione === 'filtro') {
     filtro = stato as typeof filtro;
     disegna();
-    $(`[data-azione="filtro"][data-stato="${stato}"]`).focus();
   } else if (azione === 'mostra') {
     sulFoglio = cosa === 'foglio';
     disegna();
@@ -334,7 +347,6 @@ document.addEventListener('click', (e) => {
     const p = aperto();
     sostituisci({ ...p, oggetto: l.oggetto, voci: vociDiLavoro(l.id), durata: l.durata, note: '' });
     disegna();
-    $(`[data-azione="lavoro"][data-id="${id}"]`).focus();
     diAvviso(`Voci di «${l.nome}» sul foglio.`, p.voci.length ? prima : undefined);
   } else if (azione === 'togli') {
     const i = Number(b.closest<HTMLElement>('.riga')!.dataset.i);
@@ -355,6 +367,7 @@ document.addEventListener('click', (e) => {
     disegna();
     diAvviso(`${c >= 0 ? 'Una in più' : 'Aggiunta'}: ${v.descrizione}.`);
     $<HTMLDialogElement>('#scelta').close();
+    $('[data-azione="scegli"]').focus({ preventScroll: true });
   }
 });
 
